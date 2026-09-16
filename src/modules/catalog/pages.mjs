@@ -8,7 +8,54 @@ const TITLES = {
   food: { title: 'Food and treats', lead: 'Dry and wet food, plus treats for training or just because.' },
 };
 
-export function catalogPage(req, kind) {
+const FILTER_FIELDS = {
+  cats: [
+    ['breed', 'Breed', 'breeds'],
+    ['color', 'Color', 'colors'],
+    ['age', 'Age', 'ages'],
+  ],
+  food: [
+    ['kind', 'Type', 'kinds'],
+    ['brand', 'Brand', 'brands'],
+    ['age', 'Life stage', 'ages'],
+  ],
+};
+
+const PRICE_STEPS = {
+  cats: [3000, 10000, 30000, 50000],
+  food: [500, 1000, 2000, 5000],
+};
+
+function filtersPanel(kind, options) {
+  return html`
+  <form class="filters" data-filters>
+    ${FILTER_FIELDS[kind].map(
+      ([name, label, key]) => html`
+      <label class="select">
+        <span>${label}</span>
+        <select name="${name}">
+          <option value="">All</option>
+          ${options[key].map((o) => html`<option value="${o.id}">${o.title}</option>`)}
+        </select>
+      </label>`,
+    )}
+    ${kind === 'cats'
+      ? html`<label class="select"><span>Sex</span>
+          <select name="sex"><option value="">All</option><option value="m">Male</option><option value="f">Female</option></select>
+        </label>`
+      : ''}
+    <label class="select">
+      <span>Max price</span>
+      <select name="price_max">
+        <option value="">Any</option>
+        ${PRICE_STEPS[kind].map((p) => html`<option value="${p}">${formatPrice(p)}</option>`)}
+      </select>
+    </label>
+    <button class="btn btn--ghost btn--small" type="reset">Reset</button>
+  </form>`;
+}
+
+export function catalogPage(req, kind, options) {
   const { title, lead } = TITLES[kind];
   const body = html`
   <section class="catalog" data-kind="${kind}">
@@ -27,6 +74,7 @@ export function catalogPage(req, kind) {
       </label>
     </header>
     <div class="catalog__body">
+      ${filtersPanel(kind, options)}
       <div class="grid" data-grid aria-live="polite"><p class="muted">Loading...</p></div>
     </div>
   </section>`;
