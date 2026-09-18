@@ -46,6 +46,7 @@ export function checkoutPage(req, { cities }) {
       <div data-lines class="summary__lines"></div>
       <dl class="summary__rows">
         <div><dt>Items</dt><dd data-subtotal></dd></div>
+        <div data-discount-row hidden><dt>Discount</dt><dd class="discount" data-discount></dd></div>
         <div class="summary__total"><dt>Total excl. delivery</dt><dd data-total></dd></div>
       </dl>
     </aside>
