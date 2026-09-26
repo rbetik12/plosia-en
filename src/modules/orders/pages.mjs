@@ -58,6 +58,10 @@ export function orderPage(req, order) {
       <div><dt>Delivery</dt><dd>${order.delivery.cost ? formatPrice(order.delivery.cost) : 'free'}</dd></div>
       <div class="summary__total"><dt>Total</dt><dd>${formatPrice(order.total)}</dd></div>
     </dl>
+    ${order.status === 'awaiting_payment'
+      ? ''
+      : html`<button class="btn btn--ghost" data-receipt="${order.id}">Show receipt</button>
+        <div class="receipt" data-receipt-body hidden></div>`}
   </section>`;
   return layout(req, { title: `Order ${order.id}`, page: 'order', body });
 }
