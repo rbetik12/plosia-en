@@ -19,12 +19,17 @@ export function checkoutPage(req, { cities }) {
 
       <fieldset class="step">
         <legend><span class="step__num">2</span> Delivery</legend>
-        <div class="form form--grid" data-courier>
+        <div class="segmented" role="radiogroup">
+          <label><input type="radio" name="deliveryType" value="courier" checked> Courier</label>
+          <label><input type="radio" name="deliveryType" value="pickup"> Pickup</label>
+        </div>
+        <div class="form form--grid">
           <label>City
             <select name="city">${cities.map((city) => html`<option>${city}</option>`)}</select>
           </label>
-          <label>Address<input name="address" placeholder="Street, building, apartment"></label>
-          <p class="hint form__wide">Courier: 299 ₽, free on orders from 3,000 ₽.</p>
+          <label data-courier>Address<input name="address" placeholder="Street, building, apartment"></label>
+          <p class="hint form__wide" data-courier>Courier: 299 ₽, free on orders from 3,000 ₽.</p>
+          <div class="points form__wide" data-pickup hidden></div>
         </div>
       </fieldset>
 

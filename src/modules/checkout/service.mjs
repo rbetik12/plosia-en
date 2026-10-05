@@ -3,6 +3,7 @@ import { clearCart, getCart, summarize } from '../cart/service.mjs';
 import { sendOrderConfirmation } from '../mail/service.mjs';
 import { createOrder, findOrder, markPaid } from '../orders/service.mjs';
 import { charge } from './murpay.mjs';
+import { findPickupPoint } from './pickup.mjs';
 
 export const CITIES = ['Moscow', 'Saint Petersburg', 'Kazan', 'Novosibirsk', 'Yekaterinburg'];
 
@@ -62,6 +63,11 @@ function validateContacts(contacts = {}) {
 }
 
 function validateDelivery(delivery = {}) {
+  if (delivery.type === 'pickup') {
+    const point = findPickupPoint(delivery.pointId);
+    if (!point) throw badRequest('Choose a pickup point', 'pickup_point_required');
+    return { type: 'pickup', city: point.city, pointId: point.id, address: `${point.title}, ${point.address}` };
+  }
   if (delivery.type !== 'courier') throw badRequest('Choose a delivery method', 'bad_delivery');
   if (!CITIES.includes(delivery.city)) throw badRequest('We do not deliver to this city yet', 'bad_city');
   const address = String(delivery.address || '').trim();
