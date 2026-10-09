@@ -2,7 +2,8 @@
 // In the sandbox the gateway is emulated: random response delay and test cards.
 import crypto from 'node:crypto';
 
-const TIMEOUT_MS = 5000;
+// The customer should not wait for payment longer than a couple of seconds.
+const TIMEOUT_MS = 2000;
 
 export class PaymentGatewayError extends Error {
   constructor(message) {
