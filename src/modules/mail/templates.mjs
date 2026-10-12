@@ -2,19 +2,25 @@ import { formatPrice } from '../../lib/money.mjs';
 
 export function orderConfirmation(order, user) {
   const lines = order.items.map((item) => `  • ${item.title} × ${item.qty} — ${formatPrice(item.price * item.qty)}`);
+  const delivery =
+    order.delivery.type === 'pickup'
+      ? `Pick up your order at the pickup point: ${order.delivery.address}. We will let you know when it arrives.`
+      : `The courier will deliver your order to: ${order.delivery.city}, ${order.delivery.address}.`;
   return {
     to: order.contacts.email || user.email,
-    subject: `Order ${order.id} is paid`,
+    subject: `Purr! Order ${order.id} is paid`,
     text: [
-      `Hello, ${user.name}!`,
+      `Hi, ${user.name}!`,
       '',
-      `We have received payment for order ${order.id} in the amount of ${formatPrice(order.total)}.`,
+      `Payment for order ${order.id} went through: ${formatPrice(order.total)}. Thank you!`,
       '',
-      'Your order:',
+      'What is inside:',
       ...lines,
       '',
-      'Thank you for choosing Plosia!',
-      'The Plosia team',
+      delivery,
+      '',
+      'Purring with joy,',
+      'your Plosia',
     ].join('\n'),
   };
 }
