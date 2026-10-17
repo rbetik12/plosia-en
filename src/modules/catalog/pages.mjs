@@ -70,6 +70,7 @@ export function catalogPage(req, kind, options) {
           <option value="">Popular first</option>
           <option value="price_asc">Price: low to high</option>
           <option value="price_desc">Price: high to low</option>
+          ${kind === 'cats' ? html`<option value="new">Newest first</option>` : ''}
         </select>
       </label>
     </header>
